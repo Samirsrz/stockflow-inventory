@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory - StockFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <h2>StockFlow</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="inventory.html" class="active">Inventory</a>
+    <a href="orders.html">Orders</a>
+    <a href="activity.html">Activity Log</a>
+  </nav>
+
+  <main class="main">
+    <div class="page-header">
+      <h1>Inventory</h1>
+    </div>
+
+    <div class="filters">
+      <select id="statusFilter">
+        <option value="">All stock levels</option>
+        <option value="low">Low stock</option>
+        <option value="out">Out of stock</option>
+      </select>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Current Stock</th>
+            <th>Low-stock Threshold</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTable">
+          <tr><td colspan="6" class="empty-state">Loading inventory...</td></tr>
+        </tbody>
+      </table>
+      <div class="empty-state" id="inventoryEmpty" hidden>No products found.</div>
+    </div>
+
+    <h2 class="section-title">Stock Adjustment History</h2>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Type</th>
+            <th>Change</th>
+            <th>Stock (Before → After)</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+      </table>
+      <div class="empty-state" id="historyEmpty" hidden>No stock adjustments yet.</div>
+    </div>
+  </main>
+
+  <!-- Adjust stock form (popup) -->
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal">
+      <h2>Adjust Stock</h2>
+      <p class="hint" id="adjustInfo"></p>
+
+      <form id="adjustForm" novalidate>
+        <input type="hidden" id="adjustProductId">
+
+        <div class="form-group">
+          <label for="direction">Action</label>
+          <select id="direction">
+            <option value="increase">Increase stock</option>
+            <option value="decrease">Decrease stock</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" min="1">
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Reason (optional)</label>
+          <input type="text" id="reason" placeholder="e.g. New delivery, damaged items">
+          <p class="error-text" id="adjustError"></p>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn btn-light" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/inventory.js"></script>
+</body>
+</html>

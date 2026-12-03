@@ -1,3 +1,5 @@
+import { getStockStatus } from "../services/productService.js";
+
 // Shows a small message in the corner for 3 seconds
 // type can be "success" or "error"
 export function showToast(message, type = "success") {
@@ -17,4 +19,17 @@ export function showToast(message, type = "success") {
   setTimeout(function () {
     toast.remove();
   }, 3000);
+}
+
+// Returns the coloured stock label for a product
+export function getStatusBadge(product) {
+  const status = getStockStatus(product);
+
+  if (status === "out") {
+    return '<span class="badge badge-danger">Out of stock</span>';
+  }
+  if (status === "low") {
+    return '<span class="badge badge-warning">Low stock</span>';
+  }
+  return '<span class="badge badge-success">In stock</span>';
 }

@@ -1,6 +1,6 @@
 import { seedIfEmpty } from "../core/seed.js";
 import { escapeHtml, formatPrice } from "../core/utils.js";
-import { showToast } from "../core/ui.js";
+import { showToast, getStatusBadge } from "../core/ui.js";
 import {
   categories,
   getProducts,

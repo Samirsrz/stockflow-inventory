@@ -288,3 +288,29 @@ th {
   gap: 10px;
   margin-top: 16px;
 }
+
+
+/* ---------- Inventory page ---------- */
+.section-title {
+  margin: 28px 0 12px;
+}
+
+.threshold-box {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.threshold-input {
+  width: 70px;
+}
+
+.positive {
+  color: var(--success);
+  font-weight: bold;
+}
+
+.negative {
+  color: var(--danger);
+  font-weight: bold;
+}
