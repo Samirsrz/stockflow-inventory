@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - StockFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <h2>StockFlow</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="orders.html">Orders</a>
+    <a href="activity.html">Activity Log</a>
+  </nav>
+
+  <main class="main">
+    <div class="page-header">
+      <h1>Products</h1>
+      <button class="btn" id="addBtn">+ Add Product</button>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search by name or SKU...">
+      <select id="categoryFilter">
+        <option value="">All categories</option>
+      </select>
+      <select id="sortSelect">
+        <option value="">Sort by...</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="stock-asc">Stock: Low to High</option>
+        <option value="stock-desc">Stock: High to Low</option>
+      </select>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>SKU</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTable">
+          <tr><td colspan="7" class="empty-state">Loading products...</td></tr>
+        </tbody>
+      </table>
+      <div class="empty-state" id="emptyState" hidden>No products found.</div>
+    </div>
+  </main>
+
+  <!-- Add / Edit product form (popup) -->
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal">
+      <h2 id="modalTitle">Add Product</h2>
+
+      <form id="productForm" novalidate>
+        <input type="hidden" id="productId">
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name">
+          <p class="error-text" id="nameError"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="sku">SKU</label>
+          <input type="text" id="sku">
+          <p class="error-text" id="skuError"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">Select category</option>
+          </select>
+          <p class="error-text" id="categoryError"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price ($)</label>
+          <input type="number" id="price" step="0.01">
+          <p class="error-text" id="priceError"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="stock">Stock quantity</label>
+          <input type="number" id="stock" value="0">
+          <p class="hint" id="stockHint" hidden>To change stock, use the Inventory page.</p>
+          <p class="error-text" id="stockError"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="lowStockThreshold">Low-stock threshold</label>
+          <input type="number" id="lowStockThreshold" value="5">
+          <p class="error-text" id="lowStockThresholdError"></p>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn btn-light" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/products.js"></script>
+</body>
+</html>
