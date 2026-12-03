@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>StockFlow</title></head>
+<body>
+  <h1>Data layer test</h1>
+  <script type="module">
+    import { seedIfEmpty } from './js/core/seed.js';
+    import { logActivity, getActivities } from './js/services/activityService.js';
+    import { KEYS, load } from './js/core/storage.js';
+
+    seedIfEmpty();
+    logActivity('TEST', 'Data layer smoke test');
+    console.log('Products:', load(KEYS.PRODUCTS));
+    console.log('Activities:', getActivities());
+  </script>
+</body>
+</html>
