@@ -2,7 +2,7 @@ import { seedIfEmpty } from "../core/seed.js";
 import { escapeHtml, formatDate } from "../core/utils.js";
 import { showToast, getStatusBadge } from "../core/ui.js";
 import { getProducts, getProductById, getStockStatus } from "../services/productService.js";
-import { getAdjustments, adjustStock, updateThreshold } from "../services/inventoryService.js";
+import { getAdjustments, adjustStocks, updateThreshold } from "../services/inventoryService.js";
 
 seedIfEmpty();
 
@@ -109,3 +109,77 @@ function renderAll() {
   renderInventory();
   renderHistory();
 }
+
+// ---------- Adjust stock popup ----------
+
+function openAdjustForm(id) {
+  const product = getProductById(id);
+
+  adjustForm.reset();
+  adjustProductId.value = id;
+  adjustError.textContent = "";
+  adjustInfo.textContent = `${product.name} (current stock: ${product.stock})`;
+  modal.hidden = false;
+}
+
+function closeAdjustForm() {
+  modal.hidden = true;
+}
+
+adjustForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  try {
+    adjustStocks(
+      adjustProductId.value,
+      directionSelect.value,
+      Number(quantityInput.value),
+      reasonInput.value
+    );
+  } catch (error) {
+    adjustError.textContent = error.message; // popup stays open
+    return;
+  }
+
+  showToast("Stock updated");
+  closeAdjustForm();
+  renderAll();
+});
+
+// ---------- Threshold ----------
+
+function saveThreshold(id) {
+  const input = document.getElementById("threshold-" + id);
+
+  try {
+    updateThreshold(id, Number(input.value));
+  } catch (error) {
+    showToast(error.message, "error");
+    return;
+  }
+
+  showToast("Threshold updated");
+  renderAll();
+}
+
+// ---------- Events ----------
+
+// One listener for all buttons inside the inventory table
+inventoryTable.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (!button) {
+    return;
+  }
+
+  if (button.dataset.action === "adjust") {
+    openAdjustForm(button.dataset.id);
+  } else if (button.dataset.action === "threshold") {
+    saveThreshold(button.dataset.id);
+  }
+});
+
+cancelBtn.addEventListener("click", closeAdjustForm);
+statusFilter.addEventListener("change", renderInventory);
+
+// ---------- Start ----------
+renderAll();
