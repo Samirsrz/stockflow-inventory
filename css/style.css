@@ -348,3 +348,15 @@ th {
 #detailsBody .table-wrap {
   margin: 12px 0;
 }
+
+/* ---------- Order status update ---------- */
+.status-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.status-box select {
+  flex: 1;
+  width: auto;
+}

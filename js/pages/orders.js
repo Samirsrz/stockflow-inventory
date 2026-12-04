@@ -2,7 +2,7 @@ import { seedIfEmpty } from "../core/seed.js";
 import { escapeHtml, formatPrice, formatDate } from "../core/utils.js";
 import { showToast, getOrderStatusBadge } from "../core/ui.js";
 import { getProducts, getProductById } from "../services/productService.js";
-import { getOrders, getOrderById, createOrder } from "../services/orderService.js";
+import { getOrders, getOrderById, createOrder, cancelOrder, updateOrderStatus } from "../services/orderService.js";
 
 seedIfEmpty();
 
@@ -61,6 +61,12 @@ function renderOrders() {
 
   ordersTable.innerHTML = orders
     .map(function (order) {
+      // Only pending orders can be cancelled from the table
+      let cancelButton = "";
+      if (order.status === "pending") {
+        cancelButton = `<button class="btn btn-sm btn-danger" data-action="cancel" data-id="${order.id}">Cancel</button>`;
+      }
+
       return `
         <tr>
           <td>${order.orderNumber}</td>
@@ -71,6 +77,7 @@ function renderOrders() {
           <td>${formatDate(order.createdAt)}</td>
           <td>
             <button class="btn btn-sm" data-action="view" data-id="${order.id}">View</button>
+            ${cancelButton}
           </td>
         </tr>`;
     })
@@ -177,6 +184,22 @@ function openDetails(id) {
     })
     .join("");
 
+      // Status controls (hidden for cancelled orders because they can't change)
+  let statusControls = "<p>This order is cancelled and can no longer be changed.</p>";
+  if (order.status !== "cancelled") {
+    statusControls = `
+      <div class="status-box">
+        <select id="newStatus">
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button type="button" class="btn btn-sm" data-action="update-status" data-id="${order.id}">Update Status</button>
+      </div>
+      <p class="error-text" id="statusError"></p>`;
+  }
+
+
   detailsBody.innerHTML = `
     <p><strong>Order:</strong> ${order.orderNumber}</p>
     <p><strong>Customer:</strong> ${escapeHtml(order.customerName)}</p>
@@ -191,13 +214,66 @@ function openDetails(id) {
         <tbody>${itemRows}</tbody>
       </table>
     </div>
-    <p class="order-total">Total: ${formatPrice(order.total)}</p>`;
+       <p class="order-total">Total: ${formatPrice(order.total)}</p>
+    ${statusControls}`;
 
+      // Select the order's current status in the dropdown
+  const statusSelect = document.getElementById("newStatus");
+  if (statusSelect) {
+    statusSelect.value = order.status;
+  }
   detailsModal.hidden = false;
 }
 
 function closeDetails() {
   detailsModal.hidden = true;
+}
+
+// ---------- Cancel and status update ----------
+
+function handleCancel(id){
+   const order = getOrderById(id)
+   const confirmed = confirm(`Cancel order ${order.orderNumber}? The stock will be restored.`)
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+    cancelOrder(id);
+  } catch (error) {
+    showToast(error.message, "error");
+    return;
+  }
+
+  showToast("Order cancelled");
+  renderOrders();
+
+
+}
+
+function handleStatusUpdate(id) {
+  const statusError = document.getElementById("statusError");
+  const newStatus = document.getElementById("newStatus").value;
+
+  if (newStatus === "cancelled") {
+    const order = getOrderById(id);
+    const confirmed = confirm(`Cancel order ${order.orderNumber}? The stock will be restored.`);
+    if (!confirmed) {
+      return;
+    }
+  }
+
+  try {
+    updateOrderStatus(id, newStatus);
+  } catch (error) {
+    statusError.textContent = error.message; // popup stays open
+    return;
+  }
+
+  showToast("Order status updated");
+  renderOrders();
+  openDetails(id); // reload the popup with the new status
 }
 
 // ---------- Events ----------
@@ -220,8 +296,22 @@ closeDetailsBtn.addEventListener("click", closeDetails);
 
 ordersTable.addEventListener("click", function (event) {
   const button = event.target.closest("button");
-  if (button && button.dataset.action === "view") {
+  if (!button) {
+    return;
+  }
+
+  if (button.dataset.action === "view") {
     openDetails(button.dataset.id);
+  } else if (button.dataset.action === "cancel") {
+    handleCancel(button.dataset.id);
+  }
+});
+
+// The Update Status button is inside the details popup
+detailsBody.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (button && button.dataset.action === "update-status") {
+    handleStatusUpdate(button.dataset.id);
   }
 });
 
