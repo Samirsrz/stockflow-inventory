@@ -143,6 +143,10 @@ function openOrderForm() {
   orderForm.reset();
   orderItems.innerHTML = "";
   orderError.textContent = "";
+   if (getProductOptions() === "") {
+    showToast("No products are in stock, so an order can't be created", "error");
+    return;
+  }
   addItemRow(); // start with one empty row
   orderModal.hidden = false;
 }
