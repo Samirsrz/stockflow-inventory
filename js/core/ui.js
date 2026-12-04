@@ -33,3 +33,15 @@ export function getStatusBadge(product) {
   }
   return '<span class="badge badge-success">In stock</span>';
 }
+
+
+// Returns the coloured label for an order status
+export function getOrderStatusBadge(status) {
+  if (status === "completed") {
+    return '<span class="badge badge-success">Completed</span>';
+  }
+  if (status === "cancelled") {
+    return '<span class="badge badge-danger">Cancelled</span>';
+  }
+  return '<span class="badge badge-warning">Pending</span>';
+}

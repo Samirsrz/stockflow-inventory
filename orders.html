@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders - StockFlow</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <h2>StockFlow</h2>
+    <a href="index.html">Dashboard</a>
+    <a href="products.html">Products</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="orders.html" class="active">Orders</a>
+    <a href="activity.html">Activity Log</a>
+  </nav>
+
+  <main class="main">
+    <div class="page-header">
+      <h1>Orders</h1>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search by order number or customer...">
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order No.</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable">
+          <tr><td colspan="6" class="empty-state">Loading orders...</td></tr>
+        </tbody>
+      </table>
+      <div class="empty-state" id="ordersEmpty" hidden>No orders found.</div>
+    </div>
+  </main>
+
+  <script type="module" src="js/pages/orders.js"></script>
+</body>
+</html>
