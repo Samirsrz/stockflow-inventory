@@ -21,7 +21,94 @@
       <h1>Dashboard</h1>
     </div>
 
-    <div class="card">Dashboard content will go here.</div>
+    <div class="cards-grid">
+      <div class="card">
+        <p class="stat-label">Total Products</p>
+        <p class="stat-value" id="totalProducts">...</p>
+      </div>
+      <div class="card">
+        <p class="stat-label">Total Orders</p>
+        <p class="stat-value" id="totalOrders">...</p>
+      </div>
+      <div class="card">
+        <p class="stat-label">Total Revenue</p>
+        <p class="stat-value" id="totalRevenue">...</p>
+      </div>
+      <div class="card">
+        <p class="stat-label">Low-stock Products</p>
+        <p class="stat-value" id="lowStockCount">...</p>
+      </div>
+    </div>
+    <div class="card list-card">
+      <div class="card-header">
+        <h2>Recent Orders</h2>
+        <a href="orders.html">View all</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order No.</th>
+              <th>Customer</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="recentOrdersTable">
+            <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="recentOrdersEmpty" hidden>No orders yet.</div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Low-stock Products</h2>
+          <a href="inventory.html">Open inventory</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Stock</th>
+                <th>Threshold</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lowStockTable">
+              <tr><td colspan="4" class="empty-state">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="lowStockEmpty" hidden>All products are well stocked.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Top-selling Products</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>SKU</th>
+                <th>Units Sold</th>
+              </tr>
+            </thead>
+            <tbody id="topSellingTable">
+              <tr><td colspan="3" class="empty-state">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="topSellingEmpty" hidden>No sales yet.</div>
+      </div>
+    </div>
+
   </main>
 
   <script type="module" src="js/pages/dashboard.js"></script>
