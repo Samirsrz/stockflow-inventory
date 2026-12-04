@@ -314,3 +314,28 @@ th {
   color: var(--danger);
   font-weight: bold;
 }
+
+/* ---------- Create order form ---------- */
+.modal-wide {
+  max-width: 560px;
+}
+
+.order-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.order-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-row .item-quantity {
+  width: 80px;
+}
+
+.order-total {
+  margin-top: 12px;
+  font-weight: bold;
+}

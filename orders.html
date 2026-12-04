@@ -18,7 +18,8 @@
 
   <main class="main">
     <div class="page-header">
-      <h1>Orders</h1>
+     <h1>Orders</h1>
+      <button class="btn" id="createBtn">+ Create Order</button>
     </div>
 
     <div class="filters">
@@ -50,7 +51,31 @@
       <div class="empty-state" id="ordersEmpty" hidden>No orders found.</div>
     </div>
   </main>
+  <!-- Create order form (popup) -->
+  <div class="modal-overlay" id="orderModal" hidden>
+    <div class="modal modal-wide">
+      <h2>Create Order</h2>
 
+      <form id="orderForm" novalidate>
+        <div class="form-group">
+          <label for="customerName">Customer name</label>
+          <input type="text" id="customerName">
+        </div>
+
+        <label>Products</label>
+        <div id="orderItems"></div>
+        <button type="button" class="btn btn-light btn-sm" id="addItemBtn">+ Add product</button>
+
+        <p class="order-total">Total: <span id="orderTotal">$0.00</span></p>
+        <p class="error-text" id="orderError"></p>
+
+        <div class="modal-buttons">
+          <button type="button" class="btn btn-light" id="cancelOrderBtn">Cancel</button>
+          <button type="submit" class="btn">Create Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <script type="module" src="js/pages/orders.js"></script>
 </body>
 </html>
