@@ -339,3 +339,12 @@ th {
   margin-top: 12px;
   font-weight: bold;
 }
+
+/* ---------- Order details ---------- */
+#detailsBody p {
+  margin-bottom: 6px;
+}
+
+#detailsBody .table-wrap {
+  margin: 12px 0;
+}

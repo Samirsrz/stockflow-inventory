@@ -42,10 +42,11 @@
             <th>Total</th>
             <th>Status</th>
             <th>Date</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody id="ordersTable">
-          <tr><td colspan="6" class="empty-state">Loading orders...</td></tr>
+          <tr><td colspan="7" class="empty-state">Loading orders...</td></tr>
         </tbody>
       </table>
       <div class="empty-state" id="ordersEmpty" hidden>No orders found.</div>
@@ -74,6 +75,16 @@
           <button type="submit" class="btn">Create Order</button>
         </div>
       </form>
+    </div>
+  </div>
+    <!-- Order details (popup) -->
+  <div class="modal-overlay" id="detailsModal" hidden>
+    <div class="modal modal-wide">
+      <h2>Order Details</h2>
+      <div id="detailsBody"></div>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-light" id="closeDetailsBtn">Close</button>
+      </div>
     </div>
   </div>
   <script type="module" src="js/pages/orders.js"></script>

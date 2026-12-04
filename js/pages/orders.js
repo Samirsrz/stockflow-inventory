@@ -2,7 +2,7 @@ import { seedIfEmpty } from "../core/seed.js";
 import { escapeHtml, formatPrice, formatDate } from "../core/utils.js";
 import { showToast, getOrderStatusBadge } from "../core/ui.js";
 import { getProducts, getProductById } from "../services/productService.js";
-import { getOrders, createOrder } from "../services/orderService.js";
+import { getOrders, getOrderById, createOrder } from "../services/orderService.js";
 
 seedIfEmpty();
 
@@ -20,6 +20,9 @@ const addItemBtn = document.getElementById("addItemBtn");
 const orderTotal = document.getElementById("orderTotal");
 const orderError = document.getElementById("orderError");
 const cancelOrderBtn = document.getElementById("cancelOrderBtn");
+const detailsModal = document.getElementById("detailsModal");
+const detailsBody = document.getElementById("detailsBody");
+const closeDetailsBtn = document.getElementById("closeDetailsBtn");
 // ---------- Showing the table ----------
 
 // Applies the search text and the status filter
@@ -66,6 +69,9 @@ function renderOrders() {
           <td>${formatPrice(order.total)}</td>
           <td>${getOrderStatusBadge(order.status)}</td>
           <td>${formatDate(order.createdAt)}</td>
+          <td>
+            <button class="btn btn-sm" data-action="view" data-id="${order.id}">View</button>
+          </td>
         </tr>`;
     })
     .join("");
@@ -153,7 +159,46 @@ orderForm.addEventListener("submit", function (event) {
   renderOrders();
 });
 
+// ---------- Order details ----------
 
+function openDetails(id) {
+  const order = getOrderById(id);
+
+  const itemRows = order.items
+    .map(function (item) {
+      return `
+        <tr>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.sku)}</td>
+          <td>${formatPrice(item.price)}</td>
+          <td>${item.quantity}</td>
+          <td>${formatPrice(item.price * item.quantity)}</td>
+        </tr>`;
+    })
+    .join("");
+
+  detailsBody.innerHTML = `
+    <p><strong>Order:</strong> ${order.orderNumber}</p>
+    <p><strong>Customer:</strong> ${escapeHtml(order.customerName)}</p>
+    <p><strong>Status:</strong> ${getOrderStatusBadge(order.status)}</p>
+    <p><strong>Created:</strong> ${formatDate(order.createdAt)}</p>
+    <p><strong>Last updated:</strong> ${formatDate(order.updatedAt)}</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Product</th><th>SKU</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+        </thead>
+        <tbody>${itemRows}</tbody>
+      </table>
+    </div>
+    <p class="order-total">Total: ${formatPrice(order.total)}</p>`;
+
+  detailsModal.hidden = false;
+}
+
+function closeDetails() {
+  detailsModal.hidden = true;
+}
 
 // ---------- Events ----------
 searchInput.addEventListener("input", renderOrders);
@@ -169,6 +214,14 @@ orderItems.addEventListener("click", function (event) {
   if (button && button.dataset.action === "remove") {
     button.closest(".order-row").remove();
     updateTotal();
+  }
+});
+closeDetailsBtn.addEventListener("click", closeDetails);
+
+ordersTable.addEventListener("click", function (event) {
+  const button = event.target.closest("button");
+  if (button && button.dataset.action === "view") {
+    openDetails(button.dataset.id);
   }
 });
 
